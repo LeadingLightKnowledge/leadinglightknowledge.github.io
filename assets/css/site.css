@@ -111,6 +111,7 @@ ol,ul{padding:0;list-style:none}
 /* seções */
 .section{padding-block:clamp(56px,9vw,112px)}
 .section-head{display:flex;flex-direction:column;gap:var(--space-4);margin-bottom:clamp(32px,5vw,56px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rule{border:0;border-top:1px solid var(--line);margin:0}
 
 /* para quem: uma lista tipográfica */
@@ -130,16 +131,25 @@ ol,ul{padding:0;list-style:none}
 .demo{background:var(--sand);border-radius:var(--radius-lg);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:var(--space-6);margin-top:clamp(40px,6vw,72px)}
 .demo-q{display:flex;flex-direction:column;gap:var(--space-2)}
 .demo-a{font:400 clamp(1.0625rem,1.6vw,1.25rem)/1.55 var(--font-sans);max-width:60ch}
-.chain{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:var(--space-3)}
-.chain .node{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-2) var(--space-4);min-width:0}
-.chain .node .label{color:var(--muted)}
-.chain .node .code{overflow-wrap:anywhere}
-.chain .arc{display:flex;align-items:center;padding-inline:var(--space-1)}
-.chain .arc path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.chain .node.lit{background:var(--amber);border-color:var(--amber);color:var(--night);box-shadow:var(--shadow-glow)}
-.chain .node.lit .label{color:var(--night)}
+.demo-note{color:var(--muted);max-width:60ch}
+.map{margin:0}
+.map svg{width:100%;height:auto}
+.map-wide{display:none}
+.map-tall{max-width:360px}
+@media (min-width:960px){.map-wide{display:block}.map-tall{display:none}}
+.map-link{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.map-wave{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.map-note{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.map-lines{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.map-node{fill:var(--ink)}
+.map-ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.map-lamp{fill:var(--amber)}
+.map-halo{fill:var(--amber);opacity:.3}
+.map-type{font:600 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;fill:var(--muted)}
+.map-text{font:500 14px/1 var(--font-sans);fill:var(--ink)}
+.map-rel{font:italic 400 17px/1 var(--font-display);fill:var(--muted)}
 .state{display:inline-flex;align-items:center;gap:var(--space-2);font:500 .875rem/1.43 var(--font-sans);color:var(--ok)}
-.state i{width:8px;height:8px;border-radius:var(--radius-pill);background:var(--ok)}
+.state i{flex:none;width:8px;height:8px;border-radius:var(--radius-pill);background:var(--ok)}
 .tag{align-self:flex-start;font:600 .75rem/1.33 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--night);background:var(--gold);padding:var(--space-1) var(--space-2);border-radius:var(--radius-sm)}
 
 /* o que você recebe */
@@ -152,10 +162,17 @@ ol,ul{padding:0;list-style:none}
 .gets p{color:var(--muted)}
 
 /* o que a marca não faz */
-.nots li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-6);padding-block:var(--space-6);border-top:1px solid var(--line);align-items:baseline}
+.nots li{display:grid;grid-template-columns:48px minmax(0,5fr) minmax(0,7fr);gap:var(--space-6);padding-block:var(--space-6);border-top:1px solid var(--line);align-items:baseline}
 .nots li:last-child{border-bottom:1px solid var(--line)}
 .nots p{color:var(--muted);max-width:56ch}
-@media (max-width:700px){.nots li{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}}
+.glyph{width:48px;height:48px;align-self:start;margin-top:-10px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glyph .f{fill:var(--ink);stroke:none}
+.glyph .d{stroke-dasharray:2.6 4}
+@media (max-width:700px){
+  .nots li{grid-template-columns:44px minmax(0,1fr);gap:var(--space-2) var(--space-4)}
+  .nots .glyph{grid-row:1 / span 2;width:44px;height:44px;margin-top:-8px}
+  .nots li p{grid-column:2}
+}
 
 /* crenças */
 .beliefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8) clamp(32px,6vw,80px);counter-reset:b}
@@ -202,3 +219,40 @@ ol,ul{padding:0;list-style:none}
 .prose h2{margin-top:var(--space-8)}
 .prose p{font:400 1.125rem/1.6 var(--font-sans);max-width:62ch}
 .prose p.muted{font-size:1rem}
+
+/* manifesto: uma trilha liga os cinco pontos e termina na luz */
+.m-head{display:flex;flex-direction:column;gap:var(--space-6);margin-bottom:clamp(40px,7vw,88px)}
+.m-head h1{margin-bottom:var(--space-2)}
+.m-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6) clamp(24px,5vw,64px)}
+.m-intro p,.m-body p{font:400 1.125rem/1.6 var(--font-sans);max-width:60ch}
+.m-point,.m-end{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.m-point{padding-bottom:clamp(40px,6vw,72px)}
+.m-mark{width:72px}
+.m-mark svg{width:72px;height:72px;border-radius:var(--radius-pill);background:var(--surface);border:1px solid var(--line);fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.m-mark .f{fill:var(--ink);stroke:none}
+.m-mark .d{stroke-dasharray:3 4.4}
+.m-mark .lit{fill:var(--amber);stroke:none}
+.m-mark .halo{fill:var(--amber);stroke:none;opacity:.3}
+.m-text{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.m-text h2{display:flex;align-items:baseline;gap:var(--space-3)}
+.m-n{font:italic 400 1em/1 var(--font-display);color:var(--ember-text)}
+.m-body{display:flex;flex-direction:column;gap:var(--space-4)}
+.m-end .m-text{gap:var(--space-6)}
+.m-end .m-mark{display:none}
+.m-lamp{display:block;width:28px;height:28px;border-radius:var(--radius-pill);background:var(--amber);box-shadow:0 0 0 10px rgba(240,149,58,.28)}
+@media (max-width:719px){.m-intro{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:720px){
+  .m-point,.m-end{grid-template-columns:112px minmax(0,1fr);gap:0 clamp(24px,4vw,48px)}
+  .m-mark,.m-mark svg{width:112px}
+  .m-mark svg{height:112px}
+  .m-point .m-text{padding-top:var(--space-8)}
+  /* a trilha */
+  .m-point::before{content:"";position:absolute;left:55px;top:112px;bottom:0;border-left:2px solid var(--line)}
+  .m-end .m-mark{display:flex;justify-content:center;padding-top:10px}
+  .m-end .m-text{padding-top:var(--space-1)}
+}
+@media (min-width:1000px){
+  .m-point .m-text{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:0 clamp(24px,4vw,56px);align-items:start}
+  .m-point .m-text h2{font-size:clamp(1.9rem,2.8vw,2.375rem);line-height:1.12;flex-direction:column;gap:var(--space-2)}
+  .m-body{padding-top:var(--space-2)}
+}
